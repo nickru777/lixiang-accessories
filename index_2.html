@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIXIANG — Аксессуары & Тюнинг</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f0f0;
+    --surface: #ffffff;
+    --surface2: #e8e8e8;
+    --border: #d0d0d0;
+    --gold: #a07830;
+    --gold-light: #b88c40;
+    --silver: #555555;
+    --text: #1a1a1a;
+    --text-muted: #666666;
+    --accent: #c8a96e;
+    --radius: 4px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(240,240,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .logo-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: var(--gold);
+  }
+
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  nav { display: flex; gap: 36px; align-items: center; }
+  nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .header-cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-call {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 8px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: all .2s;
+  }
+  .btn-call:hover { background: var(--gold); color: #000; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    height: 90vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e8e8e8 0%, #efefef 50%, #e5e5e5 100%);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,169,110,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(200,169,110,0.04) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    background-image:
+      repeating-linear-gradient(90deg, #c8a96e 0px, #c8a96e 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, #c8a96e 0px, #c8a96e 1px, transparent 1px, transparent 80px);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 60px;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .hero-eyebrow span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .eyebrow-line {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -1px;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--silver);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 14px 32px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all .2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-badge {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 160px;
+    height: 160px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--gold);
+  }
+  .badge-text {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  /* ─── CATALOG ─── */
+  #catalog {
+    padding: 100px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .catalog-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 7px 18px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  /* ─── PRODUCT CARD ─── */
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    cursor: default;
+  }
+  .product-card:hover {
+    border-color: rgba(200,169,110,0.4);
+    transform: translateY(-3px);
+  }
+
+  .card-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: var(--surface2);
+  }
+
+  .card-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--surface2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .card-image-placeholder:hover { background: #1f1f1f; }
+
+  .placeholder-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px dashed var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .card-body { padding: 20px; }
+
+  .card-cat {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    outline: none;
+    min-height: 40px;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--gold);
+    font-weight: 300;
+    outline: none;
+  }
+
+  .btn-order {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 7px 16px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-order:hover { border-color: var(--gold); color: var(--gold); }
+
+  .card-edit-bar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: none;
+    gap: 6px;
+  }
+  .edit-mode .card-edit-bar { display: flex; }
+  .edit-mode .product-card { border-color: rgba(200,169,110,0.3); }
+  .edit-mode [contenteditable] { border-bottom: 1px dashed rgba(200,169,110,0.4); }
+
+  .btn-icon {
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    width: 30px;
+    height: 30px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all .2s;
+  }
+  .btn-icon:hover { border-color: #e05555; color: #e05555; }
+
+  /* ─── ADD CARD ─── */
+  .add-card {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    min-height: 340px;
+    transition: all .2s;
+    display: none;
+  }
+  .edit-mode .add-card { display: flex; }
+  .add-card:hover { border-color: var(--gold); }
+  .add-card-icon {
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    color: var(--text-muted);
+    transition: all .2s;
+  }
+  .add-card:hover .add-card-icon { border-color: var(--gold); color: var(--gold); }
+  .add-card span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ─── EDIT TOOLBAR ─── */
+  .edit-toolbar {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 200;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+  }
+
+  .toolbar-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .btn-edit-toggle {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .btn-edit-toggle:hover { background: var(--gold-light); }
+  .btn-edit-toggle.active { background: #2a2a2a; color: var(--gold); border: 1px solid var(--gold); }
+
+  .btn-save {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 9px 22px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .btn-save:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── CONTACTS ─── */
+  #contacts {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 100px 60px;
+  }
+
+  .contacts-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .contact-value {
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+    outline: none;
+    transition: color .2s;
+  }
+  a.contact-value:hover { color: var(--gold); }
+
+  .contact-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed;
+    top: 90px;
+    right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--gold);
+    color: var(--text);
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    z-index: 300;
+    transform: translateX(120%);
+    transition: transform .3s ease;
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(200,200,200,0.8);
+    z-index: 400;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    width: 480px;
+    max-width: 90vw;
+  }
+
+  .modal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .modal label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .modal input:focus, .modal textarea:focus, .modal select:focus {
+    border-color: var(--gold);
+  }
+  .modal textarea { resize: vertical; min-height: 80px; }
+  .modal select option { background: #111; }
+
+  .modal-actions { display: flex; gap: 12px; margin-top: 8px; }
+
+  .btn-modal-ok {
+    flex: 1;
+    background: var(--gold);
+    color: #000;
+    border: none;
+    padding: 12px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: background .2s;
+  }
+  .btn-modal-ok:hover { background: var(--gold-light); }
+
+  .btn-modal-cancel {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 12px 24px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: var(--radius);
+    font-family: 'Inter', sans-serif;
+    transition: all .2s;
+  }
+  .btn-modal-cancel:hover { border-color: var(--gold); color: var(--gold); }
+
+  .file-upload-area {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 18px;
+    transition: all .2s;
+    position: relative;
+  }
+  .file-upload-area:hover { border-color: var(--gold); }
+  .file-upload-area input[type=file] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+  }
+  .file-upload-area span {
+    font-size: 12px;
+    color: var(--text-muted);
+    pointer-events: none;
+    display: block;
+  }
+
+  #preview-img {
+    width: 100%;
+    max-height: 140px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    header { padding: 0 24px; }
+    nav { display: none; }
+    .hero-content { padding: 0 24px; }
+    .hero-badge { display: none; }
+    #catalog { padding: 60px 24px; }
+    .contacts-inner { grid-template-columns: 1fr; gap: 0; }
+    #contacts { padding: 60px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">LIXIANG</div>
+    <div class="logo-sub">Аксессуары</div>
+  </div>
+  <nav>
+    <a href="#catalog">Каталог</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div class="header-cta">
+    <a href="#contacts" class="btn-call">Связаться</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span>Премиальные аксессуары</span>
+    </div>
+    <h1>Ваш<br>Lixiang<em>совершенен</em></h1>
+    <p class="hero-desc">
+      Оригинальные и авторские аксессуары для Lixiang L6, L7, L8, L9.<br>
+      Каждый элемент — продуманный выбор, а не компромисс.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Смотреть каталог</button>
+      <button class="btn-ghost" onclick="document.getElementById('contacts').scrollIntoView({behavior:'smooth'})">Заказать</button>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <div class="badge-num" id="hero-count">0</div>
+    <div class="badge-text">позиций<br>в наличии</div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="section-header">
+    <div>
+      <div class="section-label">Каталог товаров</div>
+      <div class="section-title">Аксессуары<br>для Lixiang</div>
+    </div>
+    <div class="catalog-controls" id="filterBtns">
+      <button class="filter-btn active" data-cat="all" onclick="filterCat(this)">Все</button>
+      <button class="filter-btn" data-cat="Экстерьер" onclick="filterCat(this)">Экстерьер</button>
+      <button class="filter-btn" data-cat="Интерьер" onclick="filterCat(this)">Интерьер</button>
+      <button class="filter-btn" data-cat="Защита" onclick="filterCat(this)">Защита</button>
+      <button class="filter-btn" data-cat="Электроника" onclick="filterCat(this)">Электроника</button>
+    </div>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- cards rendered by JS -->
+    <div class="add-card" id="addCard" onclick="openModal()">
+      <div class="add-card-icon">＋</div>
+      <span>Добавить товар</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="contacts-inner">
+    <div>
+      <div class="section-label">Контакты</div>
+      <div class="section-title">Свяжитесь<br>с нами</div>
+      <p style="color:var(--text-muted);font-size:14px;line-height:1.7;margin-top:20px;" id="contactDesc" contenteditable="false">
+        Работаем по всему Казахстану. Доставка в регионы.
+        Консультация по подбору — бесплатно.
+      </p>
+    </div>
+    <div>
+      <div class="contact-item">
+        <div class="contact-label">Телефон / WhatsApp</div>
+        <a class="contact-value" id="phoneVal" href="tel:+77001234567" contenteditable="false">+7 700 123 45 67</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Instagram</div>
+        <a class="contact-value" id="instaVal" href="#" contenteditable="false">@lixiang_accessories</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <a class="contact-value" id="emailVal" href="mailto:info@lixiang-accessories.kz" contenteditable="false">info@lixiang-accessories.kz</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Город</div>
+        <span class="contact-value" id="cityVal" contenteditable="false">Алматы, Казахстан</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy" id="footerCopy" contenteditable="false">© 2025 Lixiang Accessories — Все права защищены</div>
+  <div class="footer-copy">Для Lixiang L6 · L7 · L8 · L9</div>
+</footer>
+
+<!-- EDIT TOOLBAR -->
+<div class="edit-toolbar">
+  <span class="toolbar-label">Режим редактирования</span>
+  <button class="btn-edit-toggle" id="editToggle" onclick="toggleEdit()">✏️ Редактировать</button>
+  <button class="btn-save" onclick="saveData()">💾 Сохранить</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>Новый товар</h3>
+
+    <label>Фото товара</label>
+    <img id="preview-img" src="" alt="">
+    <div class="file-upload-area">
+      <input type="file" accept="image/*" id="fileInput" onchange="handleFile(this)">
+      <span id="fileLabel">📷 Нажмите, чтобы выбрать фото</span>
+    </div>
+
+    <label>URL фото (или вставьте ссылку)</label>
+    <input type="url" id="imgUrl" placeholder="https://..." oninput="previewUrl(this.value)">
+
+    <label>Категория</label>
+    <select id="newCat">
+      <option>Экстерьер</option>
+      <option>Интерьер</option>
+      <option>Защита</option>
+      <option>Электроника</option>
+    </select>
+
+    <label>Название товара</label>
+    <input type="text" id="newName" placeholder="Накладка на пороги Lixiang L9">
+
+    <label>Описание</label>
+    <textarea id="newDesc" placeholder="Краткое описание товара..."></textarea>
+
+    <label>Цена</label>
+    <input type="text" id="newPrice" placeholder="45 000 ₸">
+
+    <div class="modal-actions">
+      <button class="btn-modal-ok" onclick="addProduct()">Добавить</button>
+      <button class="btn-modal-cancel" onclick="closeModal()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────
+const DEFAULT_PRODUCTS = [
+  {
+    id: 1,
+    cat: 'Экстерьер',
+    name: 'Накладки на пороги',
+    desc: 'Нержавеющая сталь с гравировкой LIXIANG. Подходит для L6, L7, L8, L9.',
+    price: '38 000 ₸',
+    img: ''
+  },
+  {
+    id: 2,
+    cat: 'Интерьер',
+    name: 'Коврики 3D Premium',
+    desc: 'Индивидуальный пошив под размер салона. EVA материал, водонепроницаемые.',
+    price: '52 000 ₸',
+    img: ''
+  },
+  {
+    id: 3,
+    cat: 'Защита',
+    name: 'Защита днища',
+    desc: 'Алюминиевые пластины. Полный комплект для Lixiang L7 и L9 (4WD).',
+    price: '85 000 ₸',
+    img: ''
+  },
+  {
+    id: 4,
+    cat: 'Электроника',
+    name: 'Беспроводное зарядное',
+    desc: 'Совместимо с центральной консолью Lixiang. 15W быстрая зарядка.',
+    price: '22 000 ₸',
+    img: ''
+  },
+  {
+    id: 5,
+    cat: 'Экстерьер',
+    name: 'Спойлер багажника',
+    desc: 'ABS + покраска в цвет кузова. Аэродинамический, оригинальный стиль.',
+    price: '64 000 ₸',
+    img: ''
+  },
+  {
+    id: 6,
+    cat: 'Интерьер',
+    name: 'Кожаный чехол для ключа',
+    desc: 'Натуральная кожа, ручная строчка. Логотип Lixiang тиснением.',
+    price: '8 500 ₸',
+    img: ''
+  }
+];
+
+let products = [];
+let editMode = false;
+let nextId = 100;
+let currentFilter = 'all';
+let pendingImageData = '';
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem('lx_products');
+    if (saved) {
+      products = JSON.parse(saved);
+      nextId = Math.max(...products.map(p => p.id), 99) + 1;
+    } else {
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    }
+  } catch(e) {
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  }
+}
+
+function saveData() {
+  // Save products from DOM (editable content)
+  document.querySelectorAll('.product-card[data-id]').forEach(card => {
+    const id = parseInt(card.dataset.id);
+    const p = products.find(x => x.id === id);
+    if (p) {
+      p.name = card.querySelector('.card-name').innerText.trim();
+      p.desc = card.querySelector('.card-desc').innerText.trim();
+      p.price = card.querySelector('.card-price').innerText.trim();
+    }
+  });
+  localStorage.setItem('lx_products', JSON.stringify(products));
+  showToast('✓ Сохранено');
+}
+
+// ─── RENDER ──────────────────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  const addCard = document.getElementById('addCard');
+  grid.innerHTML = '';
+  grid.appendChild(addCard);
+
+  const filtered = currentFilter === 'all'
+    ? products
+    : products.filter(p => p.cat === currentFilter);
+
+  filtered.forEach(p => {
+    const card = createCard(p);
+    grid.insertBefore(card, addCard);
+  });
+
+  document.getElementById('hero-count').textContent = products.length;
+}
+
+function createCard(p) {
+  const card = document.createElement('div');
+  card.className = 'product-card';
+  card.dataset.id = p.id;
+
+  const imgHtml = p.img
+    ? `<img class="card-image" src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+    : '';
+
+  const placeholderStyle = p.img ? 'display:none' : '';
+
+  card.innerHTML = `
+    <div class="card-edit-bar">
+      <button class="btn-icon" title="Удалить" onclick="deleteProduct(${p.id})">🗑</button>
+      <button class="btn-icon" title="Загрузить фото" style="border-color:rgba(200,169,110,0.4);color:var(--gold)" onclick="changePhoto(${p.id})">🖼</button>
+    </div>
+    ${imgHtml}
+    <div class="card-image-placeholder" style="${placeholderStyle}" onclick="editMode && changePhoto(${p.id})" title="Нажмите чтобы добавить фото">
+      <div class="placeholder-icon">📷</div>
+      <span>Добавить фото</span>
+    </div>
+    <div class="card-body">
+      <div class="card-cat">${p.cat}</div>
+      <div class="card-name" contenteditable="false" spellcheck="false">${p.name}</div>
+      <div class="card-desc" contenteditable="false" spellcheck="false">${p.desc}</div>
+      <div class="card-footer">
+        <div class="card-price" contenteditable="false" spellcheck="false">${p.price}</div>
+        <button class="btn-order" onclick="orderProduct(${p.id})">Заказать</button>
+      </div>
+    </div>`;
+
+  return card;
+}
+
+// ─── EDIT MODE ────────────────────────────────────────
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById('editToggle');
+  const body = document.body;
+
+  if (editMode) {
+    body.classList.add('edit-mode');
+    btn.textContent = '✓ Выйти из редактирования';
+    btn.classList.add('active');
+    // enable contenteditable on cards
+    document.querySelectorAll('.card-name, .card-desc, .card-price').forEach(el => {
+      el.contentEditable = 'true';
+    });
+    // enable contact fields
+    ['contactDesc','phoneVal','instaVal','emailVal','cityVal','footerCopy'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.contentEditable = 'true';
+    });
+    showToast('Режим редактирования включён');
+  } else {
+    body.classList.remove('edit-mode');
+    btn.textContent = '✏️ Редактировать';
+    btn.classList.remove('active');
+    document.querySelectorAll('.card-name, .card-desc, .card-price').forEach(el => {
+      el.contentEditable = 'false';
+    });
+    ['contactDesc','phoneVal','instaVal','emailVal','cityVal','footerCopy'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.contentEditable = 'false';
+    });
+    saveData();
+  }
+}
+
+// ─── FILTER ──────────────────────────────────────────
+function filterCat(btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = btn.dataset.cat;
+  renderProducts();
+  if (editMode) {
+    document.querySelectorAll('.card-name, .card-desc, .card-price').forEach(el => {
+      el.contentEditable = 'true';
+    });
+  }
+}
+
+// ─── MODAL ───────────────────────────────────────────
+function openModal() {
+  if (!editMode) return;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('newName').value = '';
+  document.getElementById('newDesc').value = '';
+  document.getElementById('newPrice').value = '';
+  document.getElementById('imgUrl').value = '';
+  document.getElementById('preview-img').style.display = 'none';
+  document.getElementById('fileLabel').textContent = '📷 Нажмите, чтобы выбрать фото';
+  pendingImageData = '';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function handleFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    pendingImageData = e.target.result;
+    const prev = document.getElementById('preview-img');
+    prev.src = pendingImageData;
+    prev.style.display = 'block';
+    document.getElementById('fileLabel').textContent = '✓ ' + file.name;
+    document.getElementById('imgUrl').value = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewUrl(url) {
+  if (!url) return;
+  const prev = document.getElementById('preview-img');
+  prev.src = url;
+  prev.style.display = 'block';
+  pendingImageData = '';
+}
+
+function addProduct() {
+  const name = document.getElementById('newName').value.trim();
+  if (!name) { showToast('Введите название товара'); return; }
+
+  const imgSrc = pendingImageData || document.getElementById('imgUrl').value.trim();
+
+  const p = {
+    id: nextId++,
+    cat: document.getElementById('newCat').value,
+    name,
+    desc: document.getElementById('newDesc').value.trim() || 'Описание товара',
+    price: document.getElementById('newPrice').value.trim() || 'Цена по запросу',
+    img: imgSrc
+  };
+
+  products.push(p);
+  closeModal();
+  renderProducts();
+  if (editMode) {
+    document.querySelectorAll('.card-name, .card-desc, .card-price').forEach(el => {
+      el.contentEditable = 'true';
+    });
+  }
+  saveData();
+  showToast('✓ Товар добавлен');
+}
+
+// ─── DELETE ──────────────────────────────────────────
+function deleteProduct(id) {
+  if (!confirm('Удалить этот товар?')) return;
+  products = products.filter(p => p.id !== id);
+  saveData();
+  renderProducts();
+  if (editMode) document.querySelectorAll('.card-name, .card-desc, .card-price').forEach(el => el.contentEditable = 'true');
+  showToast('Товар удалён');
+}
+
+// ─── CHANGE PHOTO ────────────────────────────────────
+function changePhoto(id) {
+  if (!editMode) return;
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const p = products.find(x => x.id === id);
+      if (p) {
+        p.img = ev.target.result;
+        saveData();
+        renderProducts();
+        if (editMode) document.querySelectorAll('.card-name, .card-desc, .card-price').forEach(el => el.contentEditable = 'true');
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+// ─── ORDER ───────────────────────────────────────────
+function orderProduct(id) {
+  const p = products.find(x => x.id === id);
+  const phone = document.getElementById('phoneVal').innerText || '+7 700 123 45 67';
+  const msg = encodeURIComponent(`Здравствуйте! Хочу заказать: ${p ? p.name : 'товар'} (${p ? p.price : ''})`);
+  const wa = `https://wa.me/${phone.replace(/\D/g,'')}?text=${msg}`;
+  window.open(wa, '_blank');
+}
+
+// ─── TOAST ───────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ────────────────────────────────────────────
+loadData();
+renderProducts();
+</script>
+</body>
+</html>
